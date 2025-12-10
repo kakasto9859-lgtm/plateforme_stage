@@ -1,0 +1,258 @@
+/* =====================================================
+   UNIVERSITÉ DE DOSSO – CHARTE GRAPHIQUE OFFICIELLE
+   Orange – Vert – Bleu – Blanc
+===================================================== */
+:root{
+  --orange:#F7941D;
+  --vert:#1C8C4A;
+  --bleu:#0D6EFD;
+  --blanc:#FFFFFF;
+  --noir:#0b1d3a;
+  --gris:#6b7280;
+  --gris2:#f1f5f9;
+}
+
+/* =======================
+   BASE
+======================= */
+*{ box-sizing:border-box; }
+
+body{
+  background:linear-gradient(135deg,#eef2ff,#e2e8ff);
+  font-family:'Segoe UI',system-ui,sans-serif;
+  color:#1f2937;
+  margin:0;
+}
+
+/* Animation générale */
+.page-animate{
+  animation:fadeIn 1s ease;
+}
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(10px)}
+  to{opacity:1; transform:translateY(0)}
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+  100%{transform:scale(1)}
+}
+
+/* =======================
+   TITRES
+======================= */
+h1,h2,h3,h4{
+  font-weight:700;
+  color:var(--noir);
+}
+
+/* =======================
+   CONTAINER & CARTES
+======================= */
+.container{ margin-top:75px; }
+
+.box{
+  background:white;
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 18px 30px rgba(0,0,0,.12);
+}
+
+/* =======================
+   BOUTONS
+======================= */
+.btn-custom{
+  background:linear-gradient(45deg,var(--orange),var(--vert));
+  color:white!important;
+  padding:12px 28px;
+  border-radius:50px;
+  font-weight:600;
+  border:none;
+}
+.btn-custom:hover{
+  transform:scale(1.08);
+  box-shadow:0 12px 25px rgba(0,0,0,.25);
+}
+.btn-animate{
+  animation:bounce 1.5s infinite;
+}
+.btn-view{
+  background:linear-gradient(45deg,var(--bleu),#1e40af);
+  color:#fff;
+}
+.btn-view:hover{ filter:brightness(1.1); }
+
+/* =======================
+   FORMULAIRES
+======================= */
+input,select,textarea{
+  border-radius:10px!important;
+  border:1px solid #cbd5e1!important;
+  padding:10px!important;
+}
+input:focus,select:focus{
+  border-color:var(--bleu)!important;
+  box-shadow:0 0 0 2px rgba(13,110,253,.25);
+}
+
+/* =======================
+   TABLES
+======================= */
+.table{
+  background:#fff;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 8px 16px rgba(0,0,0,.08);
+}
+.table thead th{
+  background:linear-gradient(45deg,var(--vert),var(--bleu));
+  color:#fff;
+}
+.table tbody tr{ transition:.2s; }
+.table tbody tr:hover{
+  background:#eef2ff;
+  transform:scale(1.004);
+}
+.table td a{
+  color:var(--bleu);
+  font-weight:600;
+}
+.table td a:hover{ color:var(--orange); }
+
+/* =======================
+   NAVBAR
+======================= */
+.navbar{
+  background:linear-gradient(45deg,var(--bleu),var(--vert));
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+.navbar-brand{
+  font-weight:bold;
+  font-size:1.2rem;
+  color:#fff!important;
+}
+.logo{ height:34px; margin-right:8px; }
+
+/* =======================
+   HERO
+======================= */
+.hero{
+  background:
+    linear-gradient(135deg,rgba(247,148,29,.85),rgba(28,140,74,.85),rgba(13,110,253,.85)),
+    url("../img/banner.jpg") center/cover no-repeat;
+  height:90vh;
+  color:white;
+  text-align:center;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* =======================
+   FOOTER
+======================= */
+.footer{
+  background:var(--noir);
+  color:#fff;
+  padding:45px 0;
+  margin-top:70px;
+}
+.footer a{ color:#cbd5f5; }
+.footer a:hover{ color:var(--orange); }
+
+/* ===================================================
+         DASHBOARD ENSEIGNANT
+=================================================== */
+
+/* FILTRES */
+.filter-bar{
+  background:#fff;
+  padding:16px;
+  border-radius:14px;
+  box-shadow:0 8px 18px rgba(0,0,0,.08);
+}
+
+/* CARTES STAT */
+.stat-card{
+  border-radius:18px;
+  padding:22px;
+  color:white;
+  box-shadow:0 12px 25px rgba(0,0,0,.16);
+  cursor:pointer;
+  transition:.3s;
+  position:relative;
+}
+.stat-card:hover{
+  transform:translateY(-4px) scale(1.03);
+}
+.stat-total{ background:linear-gradient(45deg,#64748b,#475569); }
+.stat-wait{ background:linear-gradient(45deg,#fbbf24,#f97316); }
+.stat-ok{ background:linear-gradient(45deg,#22c55e,#16a34a); }
+.stat-no{ background:linear-gradient(45deg,#ef4444,#dc2626); }
+
+/* CARTES INTERACTIVES EFFETS */
+.stat-card::before {
+  content:"";
+  position:absolute;
+  inset:-50%;
+  background: radial-gradient(circle at center, rgba(255,255,255,.15), transparent 60%);
+  opacity:0;
+  transition:.4s;
+}
+.stat-card:hover::before{ opacity:1; }
+
+/* GRAPHIQUES */
+.chart-box{
+  background:white;
+  padding:16px;
+  border-radius:16px;
+  box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+.chart-box canvas{
+  animation:fadeIn 1.4s ease;
+}
+
+/* =======================
+   BADGES / NOTIFY
+======================= */
+.badge{
+  padding:.45em .7em;
+  border-radius:6px;
+}
+.notif-bell{
+  position:relative;
+  color:white;
+  font-size:20px;
+}
+.notif-count{
+  position:absolute;
+  top:-5px;
+  right:-7px;
+  background:var(--orange);
+  border-radius:50%;
+  padding:2px 6px;
+  font-size:10px;
+  animation:pulse 1.2s infinite;
+}
+
+/* =======================
+   ALERTES
+======================= */
+.alert{
+  border-radius:12px;
+  border-left:5px solid var(--bleu);
+  box-shadow:0 8px 15px rgba(0,0,0,.09);
+}
+
+/* =======================
+   RESPONSIVE
+======================= */
+@media(max-width:768px){
+  .hero{ height:70vh; }
+  .container{ margin-top:65px; }
+  .stat-card h3{ font-size:1.4rem; }
+}

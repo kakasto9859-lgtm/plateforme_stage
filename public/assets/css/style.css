@@ -1,0 +1,231 @@
+/* =====================================================
+   UNIVERSITÉ DE DOSSO – CHARTE GRAPHIQUE OFFICIELLE
+   Couleurs : Orange – Vert – Bleu – Blanc
+===================================================== */
+:root{
+  --orange:#F7941D;
+  --vert:#1C8C4A;
+  --bleu:#0D6EFD;
+  --blanc:#FFFFFF;
+  --noir:#0b1d3a;
+  --gris:#6b7280;
+}
+
+/* =======================
+   STYLE GLOBAL
+======================= */
+body{
+  background: linear-gradient(135deg,#eef2ff,#e2e8ff);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color:#1f2937;
+  margin:0;
+  padding:0;
+}
+
+/* Transitions globales */
+*{
+  transition: background 0.3s, color 0.2s, transform 0.2s;
+}
+
+/* Page animée */
+.page-animate{ animation: fadeIn .9s ease-in-out; }
+
+/* Animations */
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+  100%{transform:scale(1)}
+}
+
+/* =======================
+   TITRES
+======================= */
+h1,h2,h3,h4{
+  font-weight:700;
+  color:var(--noir);
+}
+
+/* =======================
+   BLOCS / CARTES
+======================= */
+.container{ margin-top:80px; }
+
+.box{
+  background:#fff;
+  border-radius:16px;
+  padding:24px;
+  box-shadow:0 15px 28px rgba(0,0,0,.1);
+}
+
+/* =======================
+   BOUTONS UD (PRO)
+======================= */
+.btn-custom{
+  background:linear-gradient(45deg,var(--orange),var(--vert));
+  color:#fff!important;
+  padding:12px 28px;
+  border:none;
+  border-radius:50px;
+  font-weight:600;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  transition: all 0.45s ease;
+}
+.btn-custom:hover{
+  transform: translateY(-3px) scale(1.06);
+  filter: brightness(1.08);
+  box-shadow: 0 12px 28px rgba(0,0,0,.25);
+}
+.btn-custom::after{
+  content:'';
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:120%;
+  height:100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,.45), transparent);
+  transition: all .6s ease;
+}
+.btn-custom:hover::after{ left:120%; }
+.btn-animate{ animation:bounce 1.4s infinite; }
+
+/* =======================
+   FORMULAIRES
+======================= */
+input,select,textarea{
+  border-radius:10px!important;
+  border:1px solid #cbd5e1!important;
+  padding:10px!important;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--bleu)!important;
+  box-shadow:0 0 0 2px rgba(13,110,253,.2);
+}
+
+/* =======================
+   TABLES
+======================= */
+.table{
+  background:#fff;
+  border-radius:12px;
+  overflow:hidden;
+}
+.table thead th{
+  background:linear-gradient(45deg,var(--vert),var(--bleu));
+  color:#fff;
+  border:none;
+  font-weight:600;
+}
+.table tbody tr:hover{ background:#f1f5ff; }
+
+/* =======================
+   ALERTES / NOTIFICATIONS
+======================= */
+.alert{
+  border-radius:12px;
+  font-weight:500;
+  border-left:5px solid var(--bleu);
+  box-shadow:0 6px 12px rgba(0,0,0,.08);
+}
+
+/* Badge notification */
+.notif-badge{
+  background:var(--orange);
+  color:#fff;
+  font-size:.75rem;
+  padding:4px 8px;
+  border-radius:50px;
+}
+
+/* =======================
+   CLOCHE NOTIFICATION
+======================= */
+.notif-bell{
+  position:relative;
+  font-size:22px;
+  color:#fff;
+  cursor:pointer;
+}
+.notif-count{
+  position:absolute;
+  top:-6px;
+  right:-8px;
+  background:var(--orange);
+  color:#fff;
+  font-size:11px;
+  padding:2px 7px;
+  border-radius:50%;
+  animation:pulse 1.3s infinite;
+}
+
+/* =======================
+   NAVBAR
+======================= */
+.navbar{
+  background:linear-gradient(45deg,var(--bleu),var(--vert))!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+.navbar-brand{
+  display:flex;
+  align-items:center;
+  font-weight:bold;
+  font-size:1.2rem;
+  color:#fff!important;
+}
+
+/* Logo */
+.logo{
+  height:32px;
+  margin-right:10px;
+  object-fit:contain;
+}
+
+/* =======================
+   HERO
+======================= */
+.hero{
+  background:
+    linear-gradient(135deg,rgba(247,148,29,.8),rgba(28,140,74,.8),rgba(13,110,253,.85)),
+    url("../img/banner.jpg") center/cover no-repeat;
+  height:90vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#fff;
+}
+.hero-content{
+  max-width:760px;
+  animation:fadeIn 1.4s ease;
+}
+
+/* =======================
+   FOOTER OFFICIEL UD
+======================= */
+.footer{
+  background:var(--noir);
+  color:#fff;
+  padding:45px 0;
+  margin-top:70px;
+}
+.footer h5{ font-weight:700; margin-bottom:15px; }
+.footer a{ color:#d1d5db; text-decoration:none; }
+.footer a:hover{ color:var(--orange); }
+.footer p{ margin:4px 0; }
+
+/* =======================
+   RESPONSIVE
+======================= */
+@media(max-width:768px){
+  .hero{ height:70vh; }
+  .container{ margin-top:60px; }
+}
